@@ -7,7 +7,7 @@ Overcoat::Overcoat() : name("Unknown"), type("Unisex"), size(0), price(0.0) {
 }
 Overcoat::Overcoat(string name, string type, int size, double price)
     : name(name), type(type), price(price) {
-    setSize(size); 
+    setSize(size);
     id = counter++;
 }
 void Overcoat::setName(const string& n) { name = n; }
@@ -28,22 +28,23 @@ bool Overcoat::operator>(const Overcoat& other) const { return price > other.pri
 bool Overcoat::operator>=(const Overcoat& other) const { return price >= other.price; }
 bool Overcoat::operator<(const Overcoat& other) const { return price < other.price; }
 bool Overcoat::operator<=(const Overcoat& other) const { return price <= other.price; }
+
 Overcoat& Overcoat::operator++() {
     size += 2;
     return *this;
-}
-Overcoat Overcoat::operator++(int) {
-    Overcoat temp = *this;
-    ++(*this);
-    return temp;
 }
 Overcoat& Overcoat::operator--() {
     if (size > 2) size -= 2;
     return *this;
 }
+Overcoat Overcoat::operator++(int) {
+    Overcoat temp = *this;
+    size += 2;
+    return temp;
+}
 Overcoat Overcoat::operator--(int) {
     Overcoat temp = *this;
-    --(*this);
+    if (size > 2) size -= 2;
     return temp;
 }
 ostream& operator<<(ostream& os, const Overcoat& obj) {
@@ -62,7 +63,7 @@ istream& operator>>(istream& is, Overcoat& obj) {
     cout << "Enter size: ";
     int s;
     is >> s;
-    obj.setSize(s); 
+    obj.setSize(s);
     cout << "Enter price: ";
     is >> obj.price;
     return is;
