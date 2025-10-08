@@ -1,5 +1,7 @@
 #include "Shop.h"
 #include <algorithm>
+#include <iostream>
+using namespace std;
 
 void Shop::addItem(const Overcoat& o) {
     items.push_back(o);
@@ -7,11 +9,13 @@ void Shop::addItem(const Overcoat& o) {
 }
 
 void Shop::removeItem(int id) {
-    auto it = remove_if(items.begin(), items.end(), [id](const Overcoat& o) {
-        return o.getId() == id;
-        });
-    if (it != items.end()) {
-        items.erase(it, items.end());
+    auto originalSize = items.size();
+    items.erase(
+        remove_if(items.begin(), items.end(), [id](const Overcoat& o) { return o.getId() == id; }),
+        items.end()
+    );
+
+    if (items.size() < originalSize) {
         cout << "Item removed!\n";
     }
     else {
@@ -20,33 +24,32 @@ void Shop::removeItem(int id) {
 }
 
 void Shop::increaseSize(int id) {
-    for (auto& o : items) {
-        if (o.getId() == id) {
-            ++o;
-            cout << "Size increased for item ID " << id << endl;
-            return;
-        }
+    auto it = find_if(items.begin(), items.end(), [id](Overcoat& o) { return o.getId() == id; });
+    if (it != items.end()) {
+        ++(*it);
+        cout << "Size increased for item ID " << id << endl;
     }
-    cout << "Item not found!\n";
+    else {
+        cout << "Item not found!\n";
+    }
 }
 
 void Shop::decreaseSize(int id) {
-    for (auto& o : items) {
-        if (o.getId() == id) {
-            --o;
-            cout << "Size decreased for item ID " << id << endl;
-            return;
-        }
+    auto it = find_if(items.begin(), items.end(), [id](Overcoat& o) { return o.getId() == id; });
+    if (it != items.end()) {
+        --(*it);
+        cout << "Size decreased for item ID " << id << endl;
     }
-    cout << "Item not found!\n";
+    else {
+        cout << "Item not found!\n";
+    }
 }
 
 void Shop::findByType(const string& type) {
     cout << "Items with type: " << type << endl;
-    for (const auto& o : items) {
-        if (o.getType() == type)
-            cout << o << endl;
-    }
+    for_each(items.begin(), items.end(), [&type](const Overcoat& o) {
+        if (o.getType() == type) cout << o << endl;
+        });
 }
 
 void Shop::sortByPrice() {
@@ -62,8 +65,6 @@ void Shop::showAll() {
         return;
     }
     cout << "\n=== All items ===\n";
-    for (const auto& o : items) {
-        cout << o << endl;
-    }
+    for_each(items.begin(), items.end(), [](const Overcoat& o) { cout << o << endl; });
 }
 
